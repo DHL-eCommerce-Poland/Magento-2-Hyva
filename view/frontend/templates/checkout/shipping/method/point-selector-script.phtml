@@ -20,6 +20,8 @@ $hyvaCsp = $viewModels->require(HyvaCsp::class);
             pointMapType: 'all',
             isCodMethod: false,
             countryCode: 'PL',
+            postCode: '',
+            street: '',
             isGermanPackstationMethod: false,
             isPackstationMethod: false,
             isParcelShopMethod: false,
@@ -74,6 +76,8 @@ $hyvaCsp = $viewModels->require(HyvaCsp::class);
                     if (config.pointMapType) this.pointMapType = config.pointMapType;
                     if (typeof config.isCodMethod !== 'undefined') this.isCodMethod = Boolean(config.isCodMethod);
                     if (config.countryCode) this.countryCode = config.countryCode;
+                    this.postCode = config.postCode || '';
+                    this.street = config.street || '';
                     if (typeof config.isGermanPackstation !== 'undefined') {
                         this.isGermanPackstationMethod = Boolean(config.isGermanPackstation);
                     }
@@ -181,8 +185,49 @@ $hyvaCsp = $viewModels->require(HyvaCsp::class);
                     }
                 }
 
+                const postCode = this.resolvePostCode();
+                const street = this.resolveStreet();
+
+                if (postCode) {
+                    params.push('postCode=' + encodeURIComponent(postCode));
+                }
+                if (street) {
+                    params.push('street=' + encodeURIComponent(street));
+                }
+                if (postCode || street) {
+                    params.push('zoom=1');
+                }
+
                 const sep = baseUrl.includes('?') ? '&' : '?';
                 return params.length ? baseUrl + sep + params.join('&') : baseUrl;
+            },
+
+            resolvePostCode() {
+                const input = document.querySelector('#shipping input[name="postcode"]')
+                    || document.querySelector('[id*="shipping"] input[name="postcode"]')
+                    || document.querySelector('input[name="postcode"]');
+                if (input && input.offsetParent !== null) {
+                    return String(input.value || '').trim();
+                }
+                return (this.postCode || '').trim();
+            },
+
+            resolveStreet() {
+                let inputs = document.querySelectorAll('#shipping input[name^="street["]');
+                if (!inputs.length) {
+                    inputs = document.querySelectorAll('[id*="shipping"] input[name^="street["]');
+                }
+                if (!inputs.length) {
+                    inputs = document.querySelectorAll('input[name^="street["]');
+                }
+                const visibleInputs = Array.from(inputs).filter((input) => input && input.offsetParent !== null);
+                if (visibleInputs.length) {
+                    const lines = visibleInputs
+                        .map((input) => String(input.value || '').trim())
+                        .filter((val) => val.length > 0);
+                    return lines.join(' ');
+                }
+                return (this.street || '').trim();
             },
 
             openModal() {

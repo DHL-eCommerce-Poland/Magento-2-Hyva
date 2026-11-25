@@ -60,6 +60,65 @@ class PointSelectorViewModel implements ArgumentInterface
     }
 
     /**
+     * Retrieve current destination postal code from quote shipping address.
+     *
+     * @return string
+     */
+    public function getDestinationPostcode(): string
+    {
+        try {
+            $quote = $this->checkoutSession->getQuote();
+            if ($quote) {
+                $shippingAddress = $quote->getShippingAddress();
+                $postcode = $shippingAddress?->getPostcode();
+                if ($postcode !== null) {
+                    return trim((string) $postcode);
+                }
+            }
+        } catch (Throwable $exception) {
+            $this->logger->debug(
+                'DHL Hyvä: Unable to read quote destination postcode: ' . $exception->getMessage(),
+                ['exception' => $exception]
+            );
+        }
+
+        return '';
+    }
+
+    /**
+     * Retrieve normalized destination street address from quote shipping address.
+     *
+     * @return string
+     */
+    public function getDestinationStreet(): string
+    {
+        try {
+            $quote = $this->checkoutSession->getQuote();
+            if ($quote) {
+                $shippingAddress = $quote->getShippingAddress();
+                $street = $shippingAddress?->getStreet();
+                if (is_array($street)) {
+                    $lines = array_values(array_filter(
+                        array_map(static fn($line) => trim((string) $line), $street),
+                        static fn(string $line) => $line !== ''
+                    ));
+                    return implode(' ', $lines);
+                }
+                if ($street !== null) {
+                    return trim((string) $street);
+                }
+            }
+        } catch (Throwable $exception) {
+            $this->logger->debug(
+                'DHL Hyvä: Unable to read quote destination street: ' . $exception->getMessage(),
+                ['exception' => $exception]
+            );
+        }
+
+        return '';
+    }
+
+    /**
      * Get default base URL for the DHL map iframe widget.
      *
      * @return string
@@ -70,15 +129,21 @@ class PointSelectorViewModel implements ArgumentInterface
     }
 
     /**
-     * Build iframe URL for DHL map with recipient country and service filters.
+     * Build iframe URL for DHL map with recipient country, address and service filters.
      *
      * @param string $methodCode
      * @param string|null $countryCode
+     * @param string|null $postCode
+     * @param string|null $street
      *
      * @return string
      */
-    public function getMapUrl(string $methodCode, ?string $countryCode = null): string
-    {
+    public function getMapUrl(
+        string $methodCode,
+        ?string $countryCode = null,
+        ?string $postCode = null,
+        ?string $street = null
+    ): string {
         $baseUrl = $this->getBaseMapUrl();
 
         $cleanMethod = $this->normalizeMethodCode($methodCode);
@@ -109,7 +174,7 @@ class PointSelectorViewModel implements ArgumentInterface
         $params = [];
 
         if ($country !== ServicePointSessionRegistry::DEFAULT_COUNTRY) {
-            $params[] = 'country=' . urlencode($country);
+            $params[] = 'country=' . rawurlencode($country);
 
             if ($isPackstation) {
                 $params[] = 'ptype=packStation';
@@ -126,6 +191,19 @@ class PointSelectorViewModel implements ArgumentInterface
             } elseif ($isPopDomestic) {
                 $params[] = 'show_on_map_parcelshop=T&show_on_map_parcelshop_late=N&show_on_map_parcelstation=N';
             }
+        }
+
+        $resolvedPostCode = trim($postCode ?? $this->getDestinationPostcode());
+        $resolvedStreet = trim($street ?? $this->getDestinationStreet());
+
+        if ($resolvedPostCode !== '') {
+            $params[] = 'postCode=' . rawurlencode($resolvedPostCode);
+        }
+        if ($resolvedStreet !== '') {
+            $params[] = 'street=' . rawurlencode($resolvedStreet);
+        }
+        if ($resolvedPostCode !== '' || $resolvedStreet !== '') {
+            $params[] = 'zoom=1';
         }
 
         if (empty($params)) {

@@ -27,7 +27,9 @@ $countryCode = $viewModel->getDestinationCountry();
 if (($isPackstation || $isParcelShop) && $countryCode === 'PL') {
     $countryCode = 'DE';
 }
-$mapUrl = $viewModel->getMapUrl($methodCode, $countryCode);
+$postCode = $viewModel->getDestinationPostcode();
+$street = $viewModel->getDestinationStreet();
+$mapUrl = $viewModel->getMapUrl($methodCode, $countryCode, $postCode, $street);
 $isGermanPackstation = $viewModel->isGermanPackstation($countryCode, $methodCode);
 $pointMapType = $viewModel->getPointMapType($methodCode);
 $isCodMethod = $viewModel->isCodMethod($methodCode);
@@ -42,6 +44,8 @@ $config = [
     'isParcelShop' => $isParcelShop,
     'methodCode' => $methodCode,
     'countryCode' => $countryCode,
+    'postCode' => $postCode,
+    'street' => $street,
     'pointData' => [
         'sap' => (string) ($magewire->pointId ?? ''),
         'name' => (string) ($magewire->pointName ?? ''),
