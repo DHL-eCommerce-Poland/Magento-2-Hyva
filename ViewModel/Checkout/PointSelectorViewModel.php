@@ -12,7 +12,7 @@ use DhlPoland\HyvaDhl\Model\Checkout\ServicePointSessionRegistry;
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\Serialize\SerializerInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
-use Magento\Quote\Model\Quote\Address;
+use Magento\Quote\Api\Data\AddressInterface;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -84,26 +84,6 @@ class PointSelectorViewModel implements ArgumentInterface
         }
 
         return '';
-    }
-
-    /**
-     * Safely retrieve quote shipping address from checkout session.
-     *
-     * @return Address|null
-     */
-    private function getShippingAddress(): ?Address
-    {
-        try {
-            $quote = $this->checkoutSession->getQuote();
-            return $quote?->getShippingAddress();
-        } catch (Throwable $exception) {
-            $this->logger->debug(
-                'DHL Hyvä: Unable to read quote shipping address: ' . $exception->getMessage(),
-                ['exception' => $exception]
-            );
-        }
-
-        return null;
     }
 
     /**
@@ -317,5 +297,25 @@ class PointSelectorViewModel implements ArgumentInterface
         }
 
         return $code;
+    }
+
+    /**
+     * Safely retrieve quote shipping address from checkout session.
+     *
+     * @return AddressInterface|null
+     */
+    private function getShippingAddress(): ?AddressInterface
+    {
+        try {
+            $quote = $this->checkoutSession->getQuote();
+            return $quote?->getShippingAddress();
+        } catch (Throwable $exception) {
+            $this->logger->debug(
+                'DHL Hyvä: Unable to read quote shipping address: ' . $exception->getMessage(),
+                ['exception' => $exception]
+            );
+        }
+
+        return null;
     }
 }
