@@ -184,15 +184,11 @@ $lucideIcons = $viewModels->require(LucideIcons::class);
                     </button>
                 </div>
 
-                <div class="relative w-full h-[80vh] min-h-[500px] bg-gray-100">
-                    <template x-if="modalOpen">
-                        <iframe
-                            :src="mapUrl"
-                            class="w-full h-full border-0"
-                            title="<?= $escaper->escapeHtmlAttr(__('Select DHL Pickup Point')) ?>"
-                        ></iframe>
-                    </template>
-                </div>
+                <div
+                    x-ref="mapContainer"
+                    data-iframe-title="<?= $escaper->escapeHtmlAttr(__('Select DHL Pickup Point')) ?>"
+                    class="relative w-full h-[80vh] min-h-[500px] bg-gray-100"
+                ></div>
             </div>
         </div>
     </div>

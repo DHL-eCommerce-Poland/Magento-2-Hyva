@@ -48,6 +48,7 @@ $hyvaCsp = $viewModels->require(HyvaCsp::class);
             },
 
             destroy() {
+                this.unmountMapIframe();
                 if (this.postnummerTimer) {
                     clearTimeout(this.postnummerTimer);
                     this.postnummerTimer = null;
@@ -186,11 +187,33 @@ $hyvaCsp = $viewModels->require(HyvaCsp::class);
 
             openModal() {
                 this.mapUrl = this.getMapIframeUrl();
+                this.mountMapIframe();
                 this.modalOpen = true;
             },
 
             closeModal() {
                 this.modalOpen = false;
+                this.unmountMapIframe();
+            },
+
+            mountMapIframe() {
+                const container = this.$refs && this.$refs.mapContainer;
+                if (!container) {
+                    return;
+                }
+                container.replaceChildren();
+                const iframe = document.createElement('iframe');
+                iframe.src = this.mapUrl;
+                iframe.className = 'w-full h-full border-0';
+                iframe.title = container.dataset.iframeTitle || 'DHL';
+                container.appendChild(iframe);
+            },
+
+            unmountMapIframe() {
+                const container = this.$refs && this.$refs.mapContainer;
+                if (container) {
+                    container.replaceChildren();
+                }
             },
 
             onPostnummerInput(event) {
