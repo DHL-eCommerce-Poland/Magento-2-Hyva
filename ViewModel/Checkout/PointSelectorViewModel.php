@@ -12,6 +12,7 @@ use DhlPoland\HyvaDhl\Model\Checkout\ServicePointSessionRegistry;
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\Serialize\SerializerInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
+use Magento\Quote\Model\Quote\Address;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -40,20 +41,9 @@ class PointSelectorViewModel implements ArgumentInterface
      */
     public function getDestinationCountry(): string
     {
-        try {
-            $quote = $this->checkoutSession->getQuote();
-            if ($quote) {
-                $shippingAddress = $quote->getShippingAddress();
-                $countryId = $shippingAddress?->getCountryId();
-                if ($countryId) {
-                    return strtoupper((string) $countryId);
-                }
-            }
-        } catch (Throwable $exception) {
-            $this->logger->debug(
-                'DHL Hyvä: Unable to read quote destination country: ' . $exception->getMessage(),
-                ['exception' => $exception]
-            );
+        $countryId = $this->getShippingAddress()?->getCountryId();
+        if ($countryId) {
+            return strtoupper((string) $countryId);
         }
 
         return ServicePointSessionRegistry::DEFAULT_COUNTRY;
@@ -66,20 +56,9 @@ class PointSelectorViewModel implements ArgumentInterface
      */
     public function getDestinationPostcode(): string
     {
-        try {
-            $quote = $this->checkoutSession->getQuote();
-            if ($quote) {
-                $shippingAddress = $quote->getShippingAddress();
-                $postcode = $shippingAddress?->getPostcode();
-                if ($postcode !== null) {
-                    return trim((string) $postcode);
-                }
-            }
-        } catch (Throwable $exception) {
-            $this->logger->debug(
-                'DHL Hyvä: Unable to read quote destination postcode: ' . $exception->getMessage(),
-                ['exception' => $exception]
-            );
+        $postcode = $this->getShippingAddress()?->getPostcode();
+        if ($postcode !== null) {
+            return trim((string) $postcode);
         }
 
         return '';
@@ -92,30 +71,39 @@ class PointSelectorViewModel implements ArgumentInterface
      */
     public function getDestinationStreet(): string
     {
+        $street = $this->getShippingAddress()?->getStreet();
+        if (is_array($street)) {
+            $lines = array_values(array_filter(
+                array_map(static fn ($line) => trim((string) $line), $street),
+                static fn (string $line) => $line !== ''
+            ));
+            return implode(' ', $lines);
+        }
+        if ($street !== null) {
+            return trim((string) $street);
+        }
+
+        return '';
+    }
+
+    /**
+     * Safely retrieve quote shipping address from checkout session.
+     *
+     * @return Address|null
+     */
+    private function getShippingAddress(): ?Address
+    {
         try {
             $quote = $this->checkoutSession->getQuote();
-            if ($quote) {
-                $shippingAddress = $quote->getShippingAddress();
-                $street = $shippingAddress?->getStreet();
-                if (is_array($street)) {
-                    $lines = array_values(array_filter(
-                        array_map(static fn($line) => trim((string) $line), $street),
-                        static fn(string $line) => $line !== ''
-                    ));
-                    return implode(' ', $lines);
-                }
-                if ($street !== null) {
-                    return trim((string) $street);
-                }
-            }
+            return $quote?->getShippingAddress();
         } catch (Throwable $exception) {
             $this->logger->debug(
-                'DHL Hyvä: Unable to read quote destination street: ' . $exception->getMessage(),
+                'DHL Hyvä: Unable to read quote shipping address: ' . $exception->getMessage(),
                 ['exception' => $exception]
             );
         }
 
-        return '';
+        return null;
     }
 
     /**

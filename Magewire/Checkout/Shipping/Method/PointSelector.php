@@ -151,10 +151,7 @@ class PointSelector extends Component implements EvaluationInterface
             $city = trim((string) ($pointData['city'] ?? ''));
 
             $fullMethodCode = (string) ($this->methodCode ?: $shippingAddress->getShippingMethod());
-            $cleanMethodCode = strtolower(trim($fullMethodCode));
-            if (str_starts_with($cleanMethodCode, Carrier::CODE_PREFIX)) {
-                $cleanMethodCode = substr($cleanMethodCode, strlen(Carrier::CODE_PREFIX));
-            }
+            $cleanMethodCode = $this->normalizeMethodCode($fullMethodCode);
 
             $isPackstation = (bool) ($pointData['isPackstation'] ?? false)
                 || $this->methodCatalog->isPackstationMethod($cleanMethodCode);
@@ -303,10 +300,7 @@ class PointSelector extends Component implements EvaluationInterface
             }
 
             $fullMethodCode = (string) $shippingAddress->getShippingMethod();
-            $cleanMethodCode = strtolower(trim($fullMethodCode));
-            if (str_starts_with($cleanMethodCode, Carrier::CODE_PREFIX)) {
-                $cleanMethodCode = substr($cleanMethodCode, strlen(Carrier::CODE_PREFIX));
-            }
+            $cleanMethodCode = $this->normalizeMethodCode($fullMethodCode);
 
             $servicePoint = $this->sessionRegistry->extractFromAddress($shippingAddress);
 
@@ -363,5 +357,22 @@ class PointSelector extends Component implements EvaluationInterface
                 ['exception' => $exception]
             );
         }
+    }
+
+    /**
+     * Normalize shipping method code by removing carrier code prefix.
+     *
+     * @param string|null $methodCode
+     *
+     * @return string
+     */
+    private function normalizeMethodCode(?string $methodCode): string
+    {
+        $code = strtolower(trim((string) $methodCode));
+        if (str_starts_with($code, Carrier::CODE_PREFIX)) {
+            return substr($code, strlen(Carrier::CODE_PREFIX));
+        }
+
+        return $code;
     }
 }
