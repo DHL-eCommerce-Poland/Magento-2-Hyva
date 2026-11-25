@@ -334,4 +334,70 @@ class PointSelectorTest extends TestCase
         $this->assertNull($this->pointSelector->pointId);
         $this->assertSame('', $this->pointSelector->pointName);
     }
+
+    public function testSelectPointIgnoresEmptySap(): void
+    {
+        $this->quoteRepositoryMock->expects($this->never())->method('save');
+        $this->sessionRegistryMock->expects($this->never())->method('savePointForMethod');
+
+        $this->pointSelector->selectPoint(['sap' => '   ', 'name' => 'Ignored']);
+
+        $this->assertNull($this->pointSelector->pointId);
+    }
+
+    public function testSelectPointLogsErrorWhenQuoteSaveFails(): void
+    {
+        $pointSelector = $this->getMockBuilder(PointSelector::class)
+            ->setConstructorArgs([
+                $this->checkoutSessionMock,
+                $this->quoteRepositoryMock,
+                $this->validatorMock,
+                $this->methodCatalogMock,
+                $this->sessionRegistryMock,
+                $this->loggerMock,
+            ])
+            ->onlyMethods(['dispatchErrorMessage'])
+            ->getMock();
+
+        $this->quoteRepositoryMock->expects($this->once())
+            ->method('save')
+            ->willThrowException(new \RuntimeException('DB error'));
+
+        $this->loggerMock->expects($this->once())
+            ->method('error')
+            ->with($this->stringContains('DB error'));
+
+        $pointSelector->expects($this->once())
+            ->method('dispatchErrorMessage');
+
+        $pointSelector->methodCode = 'dhlpoland_economy_box';
+        $pointSelector->selectPoint(['sap' => 'BOX-1', 'name' => 'Box 1']);
+    }
+
+    public function testEvaluateCompletionReturnsFallbackErrorOnUnexpectedException(): void
+    {
+        $this->shippingAddressMock->method('getShippingMethod')->willReturn('dhlpoland_economy_box');
+
+        $this->validatorMock->expects($this->once())
+            ->method('validate')
+            ->willThrowException(new \RuntimeException('Unexpected failure'));
+
+        $this->loggerMock->expects($this->once())->method('error');
+
+        $errorMock = $this->createMock(ErrorEventMessage::class);
+        $errorMock->expects($this->once())
+            ->method('withCustomEvent')
+            ->with(PointSelector::EVENT_SHIPPING_METHOD_ERROR)
+            ->willReturnSelf();
+        $errorMock->expects($this->once())
+            ->method('withMessage')
+            ->willReturnSelf();
+
+        $this->evaluationResultFactoryMock->expects($this->once())
+            ->method('createErrorMessageEvent')
+            ->willReturn($errorMock);
+
+        $result = $this->pointSelector->evaluateCompletion($this->evaluationResultFactoryMock);
+        $this->assertSame($errorMock, $result);
+    }
 }

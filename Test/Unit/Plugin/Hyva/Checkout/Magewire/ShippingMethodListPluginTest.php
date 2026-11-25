@@ -214,4 +214,40 @@ class ShippingMethodListPluginTest extends TestCase
         $this->assertSame('SAVED-BOX-01', $savedData[ServicePointSessionRegistry::FIELD_SERVICE_POINT_ID]);
         $this->assertSame('Saved Box Point', $savedData[ServicePointSessionRegistry::FIELD_SERVICE_POINT_NAME]);
     }
+
+    public function testAfterUpdatedMethodClearsPointWhenSessionReturnsNullForCountryMismatch(): void
+    {
+        $this->methodCatalogMock->method('isServicePointMethod')->with('economy_box')->willReturn(true);
+        $this->shippingAddressMock->method('getCountryId')->willReturn('DE');
+        $this->shippingAddressMock->method('getData')
+            ->with(ServicePointSessionRegistry::FIELD_SERVICE_POINT_ID)
+            ->willReturn('PL-BOX-01');
+
+        $this->sessionRegistryMock->expects($this->once())
+            ->method('getPointForMethod')
+            ->with('  DHLPOLAND_ECONOMY_BOX  ', 'DE')
+            ->willReturn(null);
+
+        $savedData = [];
+        $this->shippingAddressMock->expects($this->atLeastOnce())
+            ->method('setData')
+            ->willReturnCallback(function ($key, $val = null) use (&$savedData) {
+                if (is_string($key)) {
+                    $savedData[$key] = $val;
+                }
+                return $this->shippingAddressMock;
+            });
+
+        $this->quoteRepositoryMock->expects($this->once())
+            ->method('save')
+            ->with($this->quoteMock);
+
+        $result = $this->plugin->afterUpdatedMethod(
+            $this->subjectMock,
+            '  DHLPOLAND_ECONOMY_BOX  '
+        );
+
+        $this->assertSame('  DHLPOLAND_ECONOMY_BOX  ', $result);
+        $this->assertNull($savedData[ServicePointSessionRegistry::FIELD_SERVICE_POINT_ID]);
+    }
 }
