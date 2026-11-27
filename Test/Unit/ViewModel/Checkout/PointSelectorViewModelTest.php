@@ -186,15 +186,14 @@ class PointSelectorViewModelTest extends TestCase
         $this->assertStringContainsString('ptype=packStation', $url);
     }
 
-    public function testGetMapUrlForPackstationDefaultsToGermanyWhenCountryIsPoland(): void
+    public function testGetMapUrlKeepsPolandWhenCountryIsPoland(): void
     {
         $this->methodCatalogMock->method('isPackstationMethod')->willReturn(true);
         $this->methodCatalogMock->method('isParcelShopMethod')->willReturn(false);
 
         $url = $this->viewModel->getMapUrl('dhlpoland_connect_packstation', 'PL');
 
-        $this->assertStringContainsString('country=DE', $url);
-        $this->assertStringContainsString('ptype=packStation', $url);
+        $this->assertStringNotContainsString('country=DE', $url);
     }
 
     public function testGetMapUrlForInternationalParcelShop(): void

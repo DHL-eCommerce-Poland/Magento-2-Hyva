@@ -24,9 +24,6 @@ if (!$viewModel->isServicePointRequired($methodCode)) {
 $isPackstation = $viewModel->isPackstation($methodCode);
 $isParcelShop = $viewModel->isParcelShop($methodCode);
 $countryCode = $viewModel->getDestinationCountry();
-if (($isPackstation || $isParcelShop) && $countryCode === 'PL') {
-    $countryCode = 'DE';
-}
 $postCode = $viewModel->getDestinationPostcode();
 $street = $viewModel->getDestinationStreet();
 $mapUrl = $viewModel->getMapUrl($methodCode, $countryCode, $postCode, $street);

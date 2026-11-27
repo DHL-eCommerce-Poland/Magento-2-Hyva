@@ -120,12 +120,8 @@ class PointSelectorViewModel implements ArgumentInterface
         $isParcelShop = $this->methodCatalog->isParcelShopMethod($cleanMethod);
 
         $country = strtoupper(trim((string) ($countryCode ?: $this->getDestinationCountry())));
-        if ($country === '' || $country === ServicePointSessionRegistry::DEFAULT_COUNTRY) {
-            if ($isPackstation || $isParcelShop) {
-                $country = ServicePointSessionRegistry::GERMANY_COUNTRY_CODE;
-            } else {
-                $country = ServicePointSessionRegistry::DEFAULT_COUNTRY;
-            }
+        if ($country === '') {
+            $country = ServicePointSessionRegistry::DEFAULT_COUNTRY;
         }
 
         $isBoxDomestic = in_array(

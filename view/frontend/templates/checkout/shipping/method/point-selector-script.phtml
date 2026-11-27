@@ -142,20 +142,14 @@ $hyvaCsp = $viewModels->require(HyvaCsp::class);
                 if (!baseUrl) {
                     return this.mapUrl;
                 }
-                let country = (this.pointData && this.pointData.country)
-                    ? this.pointData.country
-                    : (this.countryCode || 'PL');
+                let country = this.countryCode
+                    || (this.pointData && this.pointData.country)
+                    || 'PL';
 
                 const formCountry = document.querySelector('select[name="country_id"]')?.value
                     || document.querySelector('[name="country_id"]')?.value;
                 if (formCountry) {
                     country = formCountry;
-                }
-
-                if (this.isPackstationMethod || this.isGermanPackstationMethod) {
-                    country = 'DE';
-                } else if (this.isParcelShopMethod && country.toUpperCase() === 'PL') {
-                    country = 'DE';
                 }
 
                 country = (country || 'PL').toUpperCase();
