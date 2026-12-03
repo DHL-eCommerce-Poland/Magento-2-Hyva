@@ -18,4 +18,16 @@ abstract class Component
      * @var array
      */
     protected $loader = [];
+
+    /**
+     * Dispatch an error flash message.
+     *
+     * @param mixed $message
+     *
+     * @return mixed
+     */
+    public function dispatchErrorMessage($message)
+    {
+        return null;
+    }
 }

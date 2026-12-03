@@ -24,10 +24,9 @@ if (!$viewModel->isServicePointRequired($methodCode)) {
 $isPackstation = $viewModel->isPackstation($methodCode);
 $isParcelShop = $viewModel->isParcelShop($methodCode);
 $countryCode = $viewModel->getDestinationCountry();
-if (($isPackstation || $isParcelShop) && $countryCode === 'PL') {
-    $countryCode = 'DE';
-}
-$mapUrl = $viewModel->getMapUrl($methodCode, $countryCode);
+$postCode = $viewModel->getDestinationPostcode();
+$street = $viewModel->getDestinationStreet();
+$mapUrl = $viewModel->getMapUrl($methodCode, $countryCode, $postCode, $street);
 $isGermanPackstation = $viewModel->isGermanPackstation($countryCode, $methodCode);
 $pointMapType = $viewModel->getPointMapType($methodCode);
 $isCodMethod = $viewModel->isCodMethod($methodCode);
@@ -42,6 +41,8 @@ $config = [
     'isParcelShop' => $isParcelShop,
     'methodCode' => $methodCode,
     'countryCode' => $countryCode,
+    'postCode' => $postCode,
+    'street' => $street,
     'pointData' => [
         'sap' => (string) ($magewire->pointId ?? ''),
         'name' => (string) ($magewire->pointName ?? ''),
@@ -184,15 +185,11 @@ $lucideIcons = $viewModels->require(LucideIcons::class);
                     </button>
                 </div>
 
-                <div class="relative w-full h-[80vh] min-h-[500px] bg-gray-100">
-                    <template x-if="modalOpen">
-                        <iframe
-                            :src="mapUrl"
-                            class="w-full h-full border-0"
-                            title="<?= $escaper->escapeHtmlAttr(__('Select DHL Pickup Point')) ?>"
-                        ></iframe>
-                    </template>
-                </div>
+                <div
+                    x-ref="mapContainer"
+                    data-iframe-title="<?= $escaper->escapeHtmlAttr(__('Select DHL Pickup Point')) ?>"
+                    class="relative w-full h-[80vh] min-h-[500px] bg-gray-100"
+                ></div>
             </div>
         </div>
     </div>

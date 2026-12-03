@@ -8,7 +8,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -21,7 +21,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -34,7 +34,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -47,7 +47,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -60,7 +60,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -73,7 +73,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -86,7 +86,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -99,7 +99,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -112,7 +112,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -125,7 +125,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -138,7 +138,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -151,7 +151,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -164,7 +164,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -177,7 +177,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -190,7 +190,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -203,7 +203,7 @@
                 <arguments>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL</item>
@@ -222,7 +222,7 @@
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
                             <item name="src" xsi:type="string">
-                                DhlPoland_HyvaDhl::images/logo_dhl_box_pop_portrait.png
+                                DhlPoland_HyvaDhl::images/logo_dhl_box_pop_portrait.svg
                             </item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
@@ -246,7 +246,7 @@
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
                             <item name="src" xsi:type="string">
-                                DhlPoland_HyvaDhl::images/logo_dhl_box_pop_portrait.png
+                                DhlPoland_HyvaDhl::images/logo_dhl_box_pop_portrait.svg
                             </item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
@@ -270,7 +270,7 @@
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
                             <item name="src" xsi:type="string">
-                                DhlPoland_HyvaDhl::images/logo_dhl_pop_portrait.png
+                                DhlPoland_HyvaDhl::images/logo_dhl_pop_portrait.svg
                             </item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
@@ -294,7 +294,7 @@
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
                             <item name="src" xsi:type="string">
-                                DhlPoland_HyvaDhl::images/logo_dhl_pop_portrait.png
+                                DhlPoland_HyvaDhl::images/logo_dhl_pop_portrait.svg
                             </item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
@@ -318,7 +318,7 @@
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
                             <item name="src" xsi:type="string">
-                                DhlPoland_HyvaDhl::images/logo_dhl_box_portrait.png
+                                DhlPoland_HyvaDhl::images/logo_dhl_box_portrait.svg
                             </item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
@@ -342,7 +342,7 @@
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
                             <item name="src" xsi:type="string">
-                                DhlPoland_HyvaDhl::images/logo_dhl_box_portrait.png
+                                DhlPoland_HyvaDhl::images/logo_dhl_box_portrait.svg
                             </item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
@@ -365,7 +365,7 @@
                     <argument name="method_code" xsi:type="string">dhlpoland_connect_parcelshop</argument>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL ParcelShop</item>
@@ -387,7 +387,7 @@
                     <argument name="method_code" xsi:type="string">dhlpoland_connect_parcelshop_cod</argument>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL ParcelShop</item>
@@ -409,7 +409,7 @@
                     <argument name="method_code" xsi:type="string">dhlpoland_connect_packstation</argument>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL Packstation</item>
@@ -431,7 +431,7 @@
                     <argument name="method_code" xsi:type="string">dhlpoland_connect_packstation_cod</argument>
                     <argument name="metadata" xsi:type="array">
                         <item name="icon" xsi:type="array">
-                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.png</item>
+                            <item name="src" xsi:type="string">DhlPoland_Dhl::images/logo_dhl.svg</item>
                             <item name="attributes" xsi:type="array">
                                 <item name="class" xsi:type="string">w-16 inline-block</item>
                                 <item name="alt" xsi:type="string">DHL Packstation</item>

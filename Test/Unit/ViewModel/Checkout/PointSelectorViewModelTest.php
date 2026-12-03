@@ -186,15 +186,14 @@ class PointSelectorViewModelTest extends TestCase
         $this->assertStringContainsString('ptype=packStation', $url);
     }
 
-    public function testGetMapUrlForPackstationDefaultsToGermanyWhenCountryIsPoland(): void
+    public function testGetMapUrlKeepsPolandWhenCountryIsPoland(): void
     {
         $this->methodCatalogMock->method('isPackstationMethod')->willReturn(true);
         $this->methodCatalogMock->method('isParcelShopMethod')->willReturn(false);
 
         $url = $this->viewModel->getMapUrl('dhlpoland_connect_packstation', 'PL');
 
-        $this->assertStringContainsString('country=DE', $url);
-        $this->assertStringContainsString('ptype=packStation', $url);
+        $this->assertStringNotContainsString('country=DE', $url);
     }
 
     public function testGetMapUrlForInternationalParcelShop(): void
@@ -206,6 +205,59 @@ class PointSelectorViewModelTest extends TestCase
 
         $this->assertStringContainsString('country=AT', $url);
         $this->assertStringContainsString('ptype=parcelShop', $url);
+    }
+
+    public function testGetMapUrlIncludesEncodedAddressParamsAndZoomForPoland(): void
+    {
+        $this->methodCatalogMock->method('isPackstationMethod')->willReturn(false);
+        $this->methodCatalogMock->method('isParcelShopMethod')->willReturn(false);
+
+        $url = $this->viewModel->getMapUrl('dhlpoland_economy_all', 'PL', '02-823', 'Osmanska 2');
+
+        $this->assertSame(
+            ConfigProvider::DEFAULT_MAP_URL . '?postCode=02-823&street=Osmanska%202&zoom=1',
+            $url
+        );
+    }
+
+    public function testGetMapUrlIncludesEncodedAddressParamsAndZoomForGermany(): void
+    {
+        $this->methodCatalogMock->method('isPackstationMethod')->willReturn(true);
+        $this->methodCatalogMock->method('isParcelShopMethod')->willReturn(false);
+
+        $url = $this->viewModel->getMapUrl(
+            'dhlpoland_connect_packstation',
+            'DE',
+            '60306',
+            'Bockenheimer Landstraße 1'
+        );
+
+        $this->assertSame(
+            ConfigProvider::DEFAULT_MAP_URL
+            . '?country=DE&ptype=packStation&postCode=60306&street=Bockenheimer%20Landstra%C3%9Fe%201&zoom=1',
+            $url
+        );
+    }
+
+    public function testGetDestinationPostcodeAndStreetReadFromQuoteAddress(): void
+    {
+        $addressMock = $this->getMockBuilder(\Magento\Quote\Model\Quote\Address::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getPostcode', 'getStreet'])
+            ->getMock();
+        $addressMock->method('getPostcode')->willReturn(' 02-823 ');
+        $addressMock->method('getStreet')->willReturn([' Osmańska 2 ', '']);
+
+        $quoteMock = $this->getMockBuilder(\Magento\Quote\Model\Quote::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getShippingAddress'])
+            ->getMock();
+        $quoteMock->method('getShippingAddress')->willReturn($addressMock);
+
+        $this->checkoutSessionMock->method('getQuote')->willReturn($quoteMock);
+
+        $this->assertSame('02-823', $this->viewModel->getDestinationPostcode());
+        $this->assertSame('Osmańska 2', $this->viewModel->getDestinationStreet());
     }
 
     public function testGetPointMapTypeResolvesCorrectTypes(): void

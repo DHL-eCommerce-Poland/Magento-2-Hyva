@@ -8,7 +8,7 @@ Oficjalny moduł kompatybilności integrujący wtyczkę **[DHL eCommerce (Poland
 
 - **Magento Open Source / Adobe Commerce**: `2.4.4` – `2.4.9`
 - **PHP**: `8.1` – `8.5`
-- **Hyvä Checkout**: `^1.3`
+- **Hyvä Checkout**: `^1.3 || ^3.0`
 - **Wymagany moduł bazowy**: `dhl-poland/module-dhl: ^1.0` (`DhlPoland_Dhl`)
 
 ---

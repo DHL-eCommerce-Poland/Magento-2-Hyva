@@ -69,7 +69,7 @@ class ShippingMethodListPlugin
                 return;
             }
 
-            $cleanMethod = $methodCode;
+            $cleanMethod = strtolower(trim($methodCode));
             if (str_starts_with($cleanMethod, Carrier::CODE_PREFIX)) {
                 $cleanMethod = substr($cleanMethod, strlen(Carrier::CODE_PREFIX));
             }

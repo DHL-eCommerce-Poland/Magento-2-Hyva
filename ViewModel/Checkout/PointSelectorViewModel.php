@@ -12,6 +12,7 @@ use DhlPoland\HyvaDhl\Model\Checkout\ServicePointSessionRegistry;
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\Serialize\SerializerInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
+use Magento\Quote\Api\Data\AddressInterface;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -40,23 +41,49 @@ class PointSelectorViewModel implements ArgumentInterface
      */
     public function getDestinationCountry(): string
     {
-        try {
-            $quote = $this->checkoutSession->getQuote();
-            if ($quote) {
-                $shippingAddress = $quote->getShippingAddress();
-                $countryId = $shippingAddress?->getCountryId();
-                if ($countryId) {
-                    return strtoupper((string) $countryId);
-                }
-            }
-        } catch (Throwable $exception) {
-            $this->logger->debug(
-                'DHL Hyvä: Unable to read quote destination country: ' . $exception->getMessage(),
-                ['exception' => $exception]
-            );
+        $countryId = $this->getShippingAddress()?->getCountryId();
+        if ($countryId) {
+            return strtoupper((string) $countryId);
         }
 
         return ServicePointSessionRegistry::DEFAULT_COUNTRY;
+    }
+
+    /**
+     * Retrieve current destination postal code from quote shipping address.
+     *
+     * @return string
+     */
+    public function getDestinationPostcode(): string
+    {
+        $postcode = $this->getShippingAddress()?->getPostcode();
+        if ($postcode !== null) {
+            return trim((string) $postcode);
+        }
+
+        return '';
+    }
+
+    /**
+     * Retrieve normalized destination street address from quote shipping address.
+     *
+     * @return string
+     */
+    public function getDestinationStreet(): string
+    {
+        $street = $this->getShippingAddress()?->getStreet();
+        if (is_array($street)) {
+            $lines = array_values(array_filter(
+                array_map(static fn ($line) => trim((string) $line), $street),
+                static fn (string $line) => $line !== ''
+            ));
+            return implode(' ', $lines);
+        }
+        if ($street !== null) {
+            return trim((string) $street);
+        }
+
+        return '';
     }
 
     /**
@@ -70,15 +97,21 @@ class PointSelectorViewModel implements ArgumentInterface
     }
 
     /**
-     * Build iframe URL for DHL map with recipient country and service filters.
+     * Build iframe URL for DHL map with recipient country, address and service filters.
      *
      * @param string $methodCode
      * @param string|null $countryCode
+     * @param string|null $postCode
+     * @param string|null $street
      *
      * @return string
      */
-    public function getMapUrl(string $methodCode, ?string $countryCode = null): string
-    {
+    public function getMapUrl(
+        string $methodCode,
+        ?string $countryCode = null,
+        ?string $postCode = null,
+        ?string $street = null
+    ): string {
         $baseUrl = $this->getBaseMapUrl();
 
         $cleanMethod = $this->normalizeMethodCode($methodCode);
@@ -87,12 +120,8 @@ class PointSelectorViewModel implements ArgumentInterface
         $isParcelShop = $this->methodCatalog->isParcelShopMethod($cleanMethod);
 
         $country = strtoupper(trim((string) ($countryCode ?: $this->getDestinationCountry())));
-        if ($country === '' || $country === ServicePointSessionRegistry::DEFAULT_COUNTRY) {
-            if ($isPackstation || $isParcelShop) {
-                $country = ServicePointSessionRegistry::GERMANY_COUNTRY_CODE;
-            } else {
-                $country = ServicePointSessionRegistry::DEFAULT_COUNTRY;
-            }
+        if ($country === '') {
+            $country = ServicePointSessionRegistry::DEFAULT_COUNTRY;
         }
 
         $isBoxDomestic = in_array(
@@ -109,7 +138,7 @@ class PointSelectorViewModel implements ArgumentInterface
         $params = [];
 
         if ($country !== ServicePointSessionRegistry::DEFAULT_COUNTRY) {
-            $params[] = 'country=' . urlencode($country);
+            $params[] = 'country=' . rawurlencode($country);
 
             if ($isPackstation) {
                 $params[] = 'ptype=packStation';
@@ -126,6 +155,19 @@ class PointSelectorViewModel implements ArgumentInterface
             } elseif ($isPopDomestic) {
                 $params[] = 'show_on_map_parcelshop=T&show_on_map_parcelshop_late=N&show_on_map_parcelstation=N';
             }
+        }
+
+        $resolvedPostCode = trim($postCode ?? $this->getDestinationPostcode());
+        $resolvedStreet = trim($street ?? $this->getDestinationStreet());
+
+        if ($resolvedPostCode !== '') {
+            $params[] = 'postCode=' . rawurlencode($resolvedPostCode);
+        }
+        if ($resolvedStreet !== '') {
+            $params[] = 'street=' . rawurlencode($resolvedStreet);
+        }
+        if ($resolvedPostCode !== '' || $resolvedStreet !== '') {
+            $params[] = 'zoom=1';
         }
 
         if (empty($params)) {
@@ -251,5 +293,25 @@ class PointSelectorViewModel implements ArgumentInterface
         }
 
         return $code;
+    }
+
+    /**
+     * Safely retrieve quote shipping address from checkout session.
+     *
+     * @return AddressInterface|null
+     */
+    private function getShippingAddress(): ?AddressInterface
+    {
+        try {
+            $quote = $this->checkoutSession->getQuote();
+            return $quote?->getShippingAddress();
+        } catch (Throwable $exception) {
+            $this->logger->debug(
+                'DHL Hyvä: Unable to read quote shipping address: ' . $exception->getMessage(),
+                ['exception' => $exception]
+            );
+        }
+
+        return null;
     }
 }
